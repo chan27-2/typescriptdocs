@@ -5,11 +5,11 @@ oneline: "How to add d.ts generation to JavaScript projects"
 translatable: true
 ---
 
-[With TypeScript 3.7](/docs/handbook/release-notes/typescript-3-7.html#--declaration-and---allowjs),
+[With TypeScript 3.7](/release-notes/typescript-3-7#--declaration-and---allowjs),
 TypeScript added support for generating .d.ts files from JavaScript using JSDoc syntax.
 
 This set up means you can own the editor experience of TypeScript-powered editors without porting your project to TypeScript, or having to maintain .d.ts files in your codebase.
-TypeScript supports most JSDoc tags, you can find [the reference here](/docs/handbook/type-checking-javascript-files.html#supported-jsdoc).
+TypeScript supports most JSDoc tags, you can find [the reference here](/javascript/type-checking-javascript-files#supported-jsdoc).
 
 ## Setting up your Project to emit .d.ts files
 
@@ -22,7 +22,7 @@ To add creation of .d.ts files in your project, you will need to do up-to four s
 
 ### Adding TypeScript
 
-You can learn how to do this in our [installation page](/download).
+You can learn how to do this in our [installation page](https://www.typescriptlang.org/download).
 
 ### TSConfig
 
@@ -54,7 +54,7 @@ In this case, you will want a file like the following:
 }
 ```
 
-You can learn more about the options in the [tsconfig reference](/tsconfig).
+You can learn more about the options in the [tsconfig reference](https://www.typescriptlang.org/tsconfig).
 An alternative to using a TSConfig file is the CLI, this is the same behavior as a CLI command.
 
 ```sh
@@ -63,7 +63,7 @@ npx -p typescript tsc src/**/*.js --declaration --allowJs --emitDeclarationOnly 
 
 ## Run the compiler
 
-You can learn how to do this in our [installation page](/download).
+You can learn how to do this in our [installation page](https://www.typescriptlang.org/download).
 You want to make sure these files are included in your package if you have the files in your project's `.gitignore`.
 
 ## Editing the package.json

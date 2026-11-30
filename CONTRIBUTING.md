@@ -38,8 +38,8 @@ We especially welcome contributions that:
 
 ```bash
 # Clone your fork
-git clone https://github.com/your-username/typescriptdocs.com.git
-cd typescriptdocs.com
+git clone https://github.com/your-username/typescriptdocs.git
+cd typescriptdocs
 
 # Install dependencies
 pnpm install
@@ -48,12 +48,29 @@ pnpm install
 pnpm docs:dev
 ```
 
+## Writing Pages
+
+- **Titles come from frontmatter.** Set `title` (and a short `oneline` summary, shown under the title). Don't add a `# Heading` at the top; the site renders one for you. Use `##` and `###` for sections so they show up in "On this page".
+- **Link to pages on this site** with absolute paths and no extension: `[Narrowing](/handbook/narrowing)`. Dead links fail the build.
+- **Code blocks** tagged `ts`, `tsx`, `js` or `jsx` automatically get an "Open in Playground" button. Add `twoslash` (` ```ts twoslash `) to type-check the block and show hover types and errors.
+- **Release notes** live at `docs/release-notes/typescript-<major>-<minor>.md` with frontmatter:
+
+  ```yaml
+  ---
+  version: "7.1"
+  released: 2026-10-20   # first stable npm publish
+  status: beta           # omit once stable; or `rc`
+  title: TypeScript 7.1 Beta
+  ---
+  ```
+
+  The sidebar, the release timeline, and the homepage all read from these files. There's nothing else to update.
+
 ## Style Guide
 
-- Follow the existing formatting in the docs
-- Use clear, concise language
-- Include code examples where appropriate
-- Use proper Markdown formatting
+- Write for someone reading, not skimming: short paragraphs, one idea each.
+- Show code before explaining it in the abstract.
+- Use clear, concise language and sentence-case headings.
 
 ## Review Process
 

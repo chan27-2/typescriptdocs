@@ -56,7 +56,7 @@ export module "super-greeter" {
 }
 ```
 
-This uses [declaration merging](/docs/handbook/declaration-merging.html)
+This uses [declaration merging](/reference/declaration-merging)
 
 ## The Impact of ES6 on Module Plugins
 

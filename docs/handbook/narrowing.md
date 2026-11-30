@@ -105,7 +105,7 @@ Users with enough experience might not be surprised, but not everyone has run in
 
 This might be a good segue into what we'll call "truthiness" checking.
 
-# Truthiness narrowing
+## Truthiness narrowing
 
 Truthiness might not be a word you'll find in the dictionary, but it's very much something you'll hear about in JavaScript.
 
@@ -477,13 +477,13 @@ const underWater3: Fish[] = zoo.filter((pet): pet is Fish => {
 });
 ```
 
-In addition, classes can [use `this is Type`](/docs/handbook/2/classes.html#this-based-type-guards) to narrow their type.
+In addition, classes can [use `this is Type`](/handbook/classes#this-based-type-guards) to narrow their type.
 
 ## Assertion functions
 
-Types can also be narrowed using [Assertion functions](/docs/handbook/release-notes/typescript-3-7.html#assertion-functions).
+Types can also be narrowed using [Assertion functions](/release-notes/typescript-3-7#assertion-functions).
 
-# Discriminated unions
+## Discriminated unions
 
 Most of the examples we've looked at so far have focused around narrowing single variables with simple types like `string`, `boolean`, and `number`.
 While this is common, most of the time in JavaScript we'll be dealing with slightly more complex structures.
@@ -540,7 +540,7 @@ function getArea(shape: Shape) {
 
 <!-- TODO -->
 
-Under [`strictNullChecks`](/tsconfig#strictNullChecks) that gives us an error - which is appropriate since `radius` might not be defined.
+Under [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) that gives us an error - which is appropriate since `radius` might not be defined.
 But what if we perform the appropriate checks on the `kind` property?
 
 ```ts twoslash
@@ -580,7 +580,7 @@ function getArea(shape: Shape) {
 
 But this doesn't feel ideal.
 We had to shout a bit at the type-checker with those non-null assertions (`!`) to convince it that `shape.radius` was defined, but those assertions are error-prone if we start to move code around.
-Additionally, outside of [`strictNullChecks`](/tsconfig#strictNullChecks) we're able to accidentally access any of those fields anyway (since optional properties are just assumed to always be present when reading them).
+Additionally, outside of [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) we're able to accidentally access any of those fields anyway (since optional properties are just assumed to always be present when reading them).
 We can definitely do better.
 
 The problem with this encoding of `Shape` is that the type-checker doesn't have any way to know whether or not `radius` or `sideLength` are present based on the `kind` property.
@@ -626,9 +626,9 @@ function getArea(shape: Shape) {
 ```
 
 Like with our first definition of `Shape`, this is still an error.
-When `radius` was optional, we got an error (with [`strictNullChecks`](/tsconfig#strictNullChecks) enabled) because TypeScript couldn't tell whether the property was present.
+When `radius` was optional, we got an error (with [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) enabled) because TypeScript couldn't tell whether the property was present.
 Now that `Shape` is a union, TypeScript is telling us that `shape` might be a `Square`, and `Square`s don't have `radius` defined on them!
-Both interpretations are correct, but only the union encoding of `Shape` will cause an error regardless of how [`strictNullChecks`](/tsconfig#strictNullChecks) is configured.
+Both interpretations are correct, but only the union encoding of `Shape` will cause an error regardless of how [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) is configured.
 
 But what if we tried checking the `kind` property again?
 
@@ -701,12 +701,12 @@ From there, the type system was able to do the "right" thing and figure out the 
 Discriminated unions are useful for more than just talking about circles and squares.
 They're good for representing any sort of messaging scheme in JavaScript, like when sending messages over the network (client/server communication), or encoding mutations in a state management framework.
 
-# The `never` type
+## The `never` type
 
 When narrowing, you can reduce the options of a union to a point where you have removed all possibilities and have nothing left.
 In those cases, TypeScript will use a `never` type to represent a state which shouldn't exist.
 
-# Exhaustiveness checking
+## Exhaustiveness checking
 
 The `never` type is assignable to every type; however, no type is assignable to `never` (except `never` itself). This means you can use narrowing and rely on `never` turning up to do exhaustive checking in a `switch` statement.
 

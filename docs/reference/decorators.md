@@ -14,7 +14,7 @@ Decorators provide a way to add both annotations and a meta-programming syntax f
 
 > Further Reading (stage 2): [A Complete Guide to TypeScript Decorators](https://saul-mirone.github.io/a-complete-guide-to-typescript-decorator/)
 
-To enable experimental support for decorators, you must enable the [`experimentalDecorators`](/tsconfig#experimentalDecorators) compiler option either on the command line or in your `tsconfig.json`:
+To enable experimental support for decorators, you must enable the [`experimentalDecorators`](https://www.typescriptlang.org/tsconfig/#experimentalDecorators) compiler option either on the command line or in your `tsconfig.json`:
 
 **Command Line**:
 
@@ -489,7 +489,7 @@ npm i reflect-metadata --save
 ```
 
 TypeScript includes experimental support for emitting certain types of metadata for declarations that have decorators.
-To enable this experimental support, you must set the [`emitDecoratorMetadata`](/tsconfig#emitDecoratorMetadata) compiler option either on the command line or in your `tsconfig.json`:
+To enable this experimental support, you must set the [`emitDecoratorMetadata`](https://www.typescriptlang.org/tsconfig/#emitDecoratorMetadata) compiler option either on the command line or in your `tsconfig.json`:
 
 **Command Line**:
 

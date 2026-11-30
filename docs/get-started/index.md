@@ -84,7 +84,7 @@ npm install --save-dev typescript
   <div class="next-card">
     <h3>What's new in 7.0</h3>
     <p>TypeScript 7.0 is the latest release — the native Go compiler, 8–12x faster builds, and the removal of everything 6.0 deprecated.</p>
-    <a href="/release-notes/TypeScript%207.0">Read the release notes →</a>
+    <a href="/release-notes/typescript-7-0">Read the release notes →</a>
   </div>
 </div>
 

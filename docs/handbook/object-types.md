@@ -87,7 +87,7 @@ In this example, both `xPos` and `yPos` are considered optional.
 We can choose to provide either of them, so every call above to `paintShape` is valid.
 All optionality really says is that if the property _is_ set, it better have a specific type.
 
-We can also read from those properties - but when we do under [`strictNullChecks`](/tsconfig#strictNullChecks), TypeScript will tell us they're potentially `undefined`.
+We can also read from those properties - but when we do under [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks), TypeScript will tell us they're potentially `undefined`.
 
 ```ts twoslash
 interface Shape {}
@@ -247,7 +247,7 @@ writablePerson.age++;
 console.log(readonlyPerson.age); // prints '43'
 ```
 
-Using [mapping modifiers](/docs/handbook/2/mapped-types.html#mapping-modifiers), you can remove `readonly` attributes.
+Using [mapping modifiers](/handbook/type-manipulation/mapped-types#mapping-modifiers), you can remove `readonly` attributes.
 
 ### Index Signatures
 
@@ -749,7 +749,7 @@ interface Apple {
 type AppleBox = Box<Apple>;
 ```
 
-This also means that we can avoid overloads entirely by instead using [generic functions](/docs/handbook/2/functions.html#generic-functions).
+This also means that we can avoid overloads entirely by instead using [generic functions](/handbook/more-on-functions#generic-functions).
 
 ```ts twoslash
 interface Box<Type> {
@@ -1014,7 +1014,7 @@ const c: StringNumberBooleans = ["world", 3, true, false, true, false, true];
 
 Why might optional and rest elements be useful?
 Well, it allows TypeScript to correspond tuples with parameter lists.
-Tuples types can be used in [rest parameters and arguments](/docs/handbook/2/functions.html#rest-parameters-and-arguments), so that the following:
+Tuples types can be used in [rest parameters and arguments](/handbook/more-on-functions#rest-parameters-and-arguments), so that the following:
 
 ```ts twoslash
 function readButtonInput(...args: [string, number, ...boolean[]]) {

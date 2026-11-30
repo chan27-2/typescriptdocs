@@ -6,7 +6,7 @@ translatable: true
 experimental: false
 ---
 
-TypeScript supports [JSX](/docs/handbook/jsx.html) and can correctly model the patterns used in React codebases like `useState`.
+TypeScript supports [JSX](/reference/jsx) and can correctly model the patterns used in React codebases like `useState`.
 
 ### Getting Set Up With a React Project
 

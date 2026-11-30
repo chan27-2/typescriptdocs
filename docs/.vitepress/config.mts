@@ -1,90 +1,29 @@
 import { transformerTwoslash } from "@shikijs/vitepress-twoslash";
-import { defineConfig, type DefaultTheme } from "vitepress";
+import { defineConfig, type DefaultTheme, type SiteConfig } from "vitepress";
 import { withMermaid } from "vitepress-plugin-mermaid";
-import fs from "fs";
-import path from "path";
+import fs from "node:fs";
+import path from "node:path";
 import matter from "gray-matter";
-import {
-  ModuleKind,
-  ModuleResolutionKind,
-  ScriptTarget,
-} from "typescript";
+import lzString from "lz-string";
+import { ModuleKind, ModuleResolutionKind, ScriptTarget } from "typescript";
+import { listReleases } from "./releases";
 
 type SidebarItem = DefaultTheme.SidebarItem;
-type SidebarMulti = DefaultTheme.SidebarMulti;
 
+const SITE = "https://typescriptdocs.com";
+const REPO = "https://github.com/chan27-2/typescriptdocs";
 const DOCS_DIR = path.resolve(import.meta.dirname, "..");
 
 // ---------------------------------------------------------------------------
-// Sidebar generation
+// Sidebar
 // ---------------------------------------------------------------------------
 
-/**
- * Walk a docs subdirectory and turn it into a sidebar tree. Subdirectories
- * become collapsible groups; markdown files become leaf links. Titles come
- * from each file's frontmatter `title` when present, otherwise from a
- * Title-Cased filename.
- */
-function buildSidebarFromFolder(
-  rootDir: string,
-  basePath: string,
-  defaultCollapsed: boolean = false
-): SidebarItem[] {
-  const fullPath = path.join(DOCS_DIR, rootDir);
-  if (!fs.existsSync(fullPath)) return [];
-
-  const entries = fs.readdirSync(fullPath, { withFileTypes: true });
-
-  const dirs = entries.filter(
-    (e) => e.isDirectory() && !e.name.startsWith(".")
-  );
-  const files = entries.filter(
-    (e) => e.isFile() && e.name.endsWith(".md") && e.name !== "index.md"
-  );
-
-  const items: SidebarItem[] = [];
-
-  for (const dir of dirs) {
-    const subPath = path.join(rootDir, dir.name);
-    const linkPath = `${basePath}${dir.name}/`;
-    const subItems = buildSidebarFromFolder(subPath, linkPath, true);
-
-    const indexPath = path.join(fullPath, dir.name, "index.md");
-    let text = titleCase(dir.name);
-    if (fs.existsSync(indexPath)) {
-      const { data } = matter(fs.readFileSync(indexPath, "utf8"));
-      if (data?.title) text = data.title;
-    }
-
-    items.push({
-      text,
-      link: linkPath,
-      collapsed: defaultCollapsed,
-      items: subItems,
-    });
-  }
-
-  for (const file of files) {
-    const slug = file.name.replace(/\.md$/, "");
-    const filePath = path.join(fullPath, file.name);
-    let text = titleCase(slug);
-    try {
-      const { data } = matter(fs.readFileSync(filePath, "utf8"));
-      if (data?.title) text = data.title;
-    } catch {
-      // fall through to filename-based title
-    }
-    items.push({ text, link: `${basePath}${slug}` });
-  }
-
-  // Folders first, then files; alphabetical within each.
-  items.sort((a, b) => {
-    if (a.items && !b.items) return -1;
-    if (!a.items && b.items) return 1;
-    return a.text!.localeCompare(b.text!);
-  });
-
-  return items;
+function readTitle(file: string, fallback: string): string {
+  try {
+    const { data } = matter(fs.readFileSync(file, "utf8"));
+    if (typeof data?.title === "string") return data.title;
+  } catch {}
+  return fallback;
 }
 
 function titleCase(slug: string): string {
@@ -92,230 +31,343 @@ function titleCase(slug: string): string {
 }
 
 /**
- * Release notes are auto-discovered from disk and grouped by major version.
- * The latest major is expanded, older majors collapse to keep the sidebar
- * compact. This is the change that fixes "the sidebar is out of scroll" —
- * users no longer wade through 49 flat items to find where they are.
+ * Turn a docs folder into a sidebar tree. `order` pins the reading order of
+ * a section (the Handbook is meant to be read front to back); anything not
+ * listed falls back to alphabetical, after the pinned items.
  */
-function buildReleaseNotesSidebar(): SidebarItem[] {
-  const releaseDir = path.join(DOCS_DIR, "release-notes");
-  if (!fs.existsSync(releaseDir)) return [];
+function folderSidebar(dir: string, base: string, order: string[] = []): SidebarItem[] {
+  const full = path.join(DOCS_DIR, dir);
+  if (!fs.existsSync(full)) return [];
+  const items: (SidebarItem & { slug: string })[] = [];
 
-  const versionRe = /^TypeScript (\d+)\.(\d+)\.md$/;
-  const byMajor = new Map<number, { major: number; minor: number }[]>();
-
-  for (const entry of fs.readdirSync(releaseDir)) {
-    const m = entry.match(versionRe);
-    if (!m) continue;
-    const major = parseInt(m[1], 10);
-    const minor = parseInt(m[2], 10);
-    if (!byMajor.has(major)) byMajor.set(major, []);
-    byMajor.get(major)!.push({ major, minor });
+  for (const e of fs.readdirSync(full, { withFileTypes: true })) {
+    if (e.name.startsWith(".") || e.name === "diagrams") continue;
+    if (e.isDirectory()) {
+      const index = path.join(full, e.name, "index.md");
+      const sibling = path.join(full, `${e.name}.md`);
+      items.push({
+        slug: e.name,
+        text: readTitle(fs.existsSync(index) ? index : sibling, titleCase(e.name)),
+        collapsed: true,
+        link: fs.existsSync(index) || fs.existsSync(sibling) ? `${base}${e.name}` : undefined,
+        items: folderSidebar(path.join(dir, e.name), `${base}${e.name}/`),
+      });
+    } else if (e.name.endsWith(".md") && e.name !== "index.md") {
+      const slug = e.name.slice(0, -3);
+      // A page with a same-named folder is that folder's landing page.
+      if (fs.existsSync(path.join(full, slug))) continue;
+      items.push({ slug, text: readTitle(path.join(full, e.name), titleCase(slug)), link: `${base}${slug}` });
+    }
   }
 
-  const majors = [...byMajor.keys()].sort((a, b) => b - a);
-  const latestMajor = majors[0];
-
-  return majors.map((major) => {
-    const versions = byMajor.get(major)!.sort((a, b) => b.minor - a.minor);
-    return {
-      text: `TypeScript ${major}.x`,
-      collapsed: major !== latestMajor,
-      items: versions.map(({ major, minor }) => ({
-        text: `TypeScript ${major}.${minor}`,
-        link: `/release-notes/TypeScript ${major}.${minor}`,
-      })),
-    };
-  });
+  const rank = (s: string) => (order.includes(s) ? order.indexOf(s) : order.length);
+  items.sort((a, b) => rank(a.slug) - rank(b.slug) || a.text!.localeCompare(b.text!));
+  return items.map(({ slug, ...rest }) => rest);
 }
 
-// ---------------------------------------------------------------------------
-// Per-section sidebars
-// ---------------------------------------------------------------------------
+function releaseSidebar(): SidebarItem[] {
+  const releases = listReleases(DOCS_DIR);
+  const majors = [...new Set(releases.map((r) => r.major))];
+  return majors.map((major, i) => ({
+    text: `TypeScript ${major}`,
+    collapsed: i > 1,
+    items: releases
+      .filter((r) => r.major === major)
+      .map((r) => ({
+        text: r.status === "beta" ? `${r.version} Beta` : r.version,
+        link: `/release-notes/${r.slug}`,
+      })),
+  }));
+}
 
-const sections: Array<{
-  path: string;
-  title: string;
-  urlPrefix: string;
-}> = [
-  { path: "get-started", title: "Get Started", urlPrefix: "/get-started/" },
-  { path: "handbook", title: "Handbook", urlPrefix: "/handbook/" },
-  { path: "reference", title: "Reference", urlPrefix: "/reference/" },
+const sections = [
   {
-    path: "modules-reference",
-    title: "Modules Reference",
-    urlPrefix: "/modules-reference/",
+    dir: "get-started",
+    title: "Get Started",
+    order: ["ts-for-new-programmers", "ts-for-js-programmers", "ts-for-java-csharp-programmers", "ts-for-functional-programmers", "typescript-tooling"],
   },
-  { path: "tutorials", title: "Tutorials", urlPrefix: "/tutorials/" },
   {
-    path: "declaration-files",
+    dir: "handbook",
+    title: "Handbook",
+    order: ["the-handbook", "basics", "everyday-types", "narrowing", "more-on-functions", "object-types", "type-manipulation", "classes", "modules", "type-declarations", "understanding-errors"],
+  },
+  { dir: "reference", title: "Reference" },
+  { dir: "modules-reference", title: "Modules Reference", order: ["introduction", "theory", "reference", "guides", "appendices"] },
+  { dir: "tutorials", title: "Tutorials", order: ["migrating-from-javascript"] },
+  {
+    dir: "declaration-files",
     title: "Declaration Files",
-    urlPrefix: "/declaration-files/",
+    order: ["introduction", "by-example", "library-structures", "templates", "dos-and-donts", "deep-dive", "publishing", "consumption"],
   },
-  { path: "javascript", title: "JavaScript", urlPrefix: "/javascript/" },
-  {
-    path: "project-config",
-    title: "Project Configuration",
-    urlPrefix: "/project-config/",
-  },
+  { dir: "javascript", title: "JavaScript", order: ["intro-to-js-with-ts", "type-checking-javascript-files", "jsdoc-reference", "creating-dts-files-from-js"] },
+  { dir: "project-config", title: "Project Configuration", order: ["tsconfig-json", "compiler-options"] },
 ];
 
-function buildSidebars(): SidebarMulti {
-  const sidebars: SidebarMulti = {};
+// The Handbook's type-manipulation chapters have their own reading order.
+const typeManipulationOrder = [
+  "creating-types-from-types", "generics", "keyof-type-operator", "typeof-type-operator",
+  "indexed-access-types", "conditional-types", "mapped-types", "template-literal-types",
+];
 
-  for (const section of sections) {
-    const sectionDir = path.join(DOCS_DIR, section.path);
-    if (!fs.existsSync(sectionDir)) continue;
-
-    sidebars[section.urlPrefix] = [
-      {
-        text: section.title,
-        link: section.urlPrefix,
-        items: buildSidebarFromFolder(section.path, section.urlPrefix, false),
-      },
-    ];
+function sidebars(): DefaultTheme.SidebarMulti {
+  const out: DefaultTheme.SidebarMulti = {};
+  for (const s of sections) {
+    const items = folderSidebar(s.dir, `/${s.dir}/`, s.order);
+    if (s.dir === "handbook") {
+      const tm = items.find((i) => i.text === "Type manipulation");
+      if (tm) {
+        tm.text = "Type Manipulation";
+        tm.collapsed = false;
+        tm.items = folderSidebar("handbook/type-manipulation", "/handbook/type-manipulation/", typeManipulationOrder);
+      }
+    }
+    out[`/${s.dir}/`] = [{ text: s.title, items }];
   }
-
-  sidebars["/release-notes/"] = [
-    {
-      text: "Release Notes",
-      link: "/release-notes/",
-      items: buildReleaseNotesSidebar(),
-    },
-  ];
-
-  return sidebars;
+  out["/release-notes/"] = [{ text: "Release Notes", link: "/release-notes/", items: releaseSidebar() }];
+  return out;
 }
 
 // ---------------------------------------------------------------------------
-// VitePress config
+// Markdown: "Open in Playground" on every TypeScript/JavaScript block
 // ---------------------------------------------------------------------------
 
-const vitepressConfig = defineConfig({
-  title: "TypeScript Docs",
-  description:
-    "A modern, community-driven TypeScript documentation. Read the handbook, browse references, and follow every release.",
+const PLAYGROUND_LANGS = new Set(["ts", "tsx", "typescript", "js", "jsx", "javascript"]);
 
-  // Serves URLs like /handbook/everyday-types instead of /handbook/everyday-types.html.
-  // Works out of the box on GitHub Pages, Vercel, Netlify, and the built-in
-  // VitePress preview server.
-  cleanUrls: true,
+function playgroundUrl(code: string, lang: string): string {
+  const isJs = lang.startsWith("j");
+  const query = isJs ? "?filetype=js" : "";
+  return `https://www.typescriptlang.org/play/${query}#code/${lzString.compressToEncodedURIComponent(code)}`;
+}
 
-  // kadarla platform analytics: first-party, cookieless (kadarla.com/apps/typescriptdocs).
-  head: [["script", { defer: "", src: "https://kadarla.com/k.js" }]],
+// ---------------------------------------------------------------------------
+// Build output extras: redirects for old URLs and llms.txt
+// ---------------------------------------------------------------------------
 
-  markdown: {
-    codeTransformers: [
-      transformerTwoslash({
-        explicitTrigger: true,
-        twoslashOptions: {
-          compilerOptions: {
-            target: ScriptTarget.ES2017,
-            module: ModuleKind.CommonJS,
-            moduleResolution: ModuleResolutionKind.Node10,
-            types: ["express"],
-            // TS 6.0 deprecates a handful of options used by twoslash (Node10
-            // resolution, baseUrl, etc.). Silence them at the renderer only.
-            ignoreDeprecations: "6.0",
+function redirectHtml(to: string): string {
+  return `<!doctype html><meta charset="utf-8"><title>Moved</title><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)}+location.hash)</script><a href="${to}">${to}</a>`;
+}
+
+function writeExtras(siteConfig: SiteConfig) {
+  const out = siteConfig.outDir;
+
+  // Release notes used to live at /release-notes/TypeScript%20X.Y; keep those
+  // links working. Same for the two other renamed pages.
+  const moved: [string, string][] = [
+    ...listReleases(DOCS_DIR).map((r) => [`release-notes/TypeScript ${r.version}.html`, `/release-notes/${r.slug}`] as [string, string]),
+    ["declaration-files/do's-and-don'ts.html", "/declaration-files/dos-and-donts"],
+    ["project-config/tsconfig.json.html", "/project-config/tsconfig-json"],
+  ];
+  for (const [file, to] of moved) {
+    const target = path.join(out, file);
+    if (!fs.existsSync(target)) fs.writeFileSync(target, redirectHtml(to));
+  }
+
+  // llms.txt: an index of every page, for people pasting the docs into an AI.
+  const lines = [
+    "# TypeScript Docs",
+    "",
+    "> Community-maintained TypeScript documentation: handbook, reference, modules, declaration files, tsconfig and every release note.",
+    "",
+  ];
+  for (const s of [...sections, { dir: "release-notes", title: "Release Notes" }]) {
+    lines.push(`## ${s.title}`, "");
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(path.join(DOCS_DIR, dir), { withFileTypes: true })) {
+        const rel = path.join(dir, e.name);
+        if (e.isDirectory() && e.name !== "diagrams") walk(rel);
+        else if (e.name.endsWith(".md")) {
+          const { data } = matter(fs.readFileSync(path.join(DOCS_DIR, rel), "utf8"));
+          const url = `${SITE}/${rel.replace(/(index)?\.md$/, "")}`;
+          lines.push(`- [${data.title ?? e.name}](${url})${data.oneline ? `: ${data.oneline}` : ""}`);
+        }
+      }
+    };
+    walk(s.dir);
+    lines.push("");
+  }
+  fs.writeFileSync(path.join(out, "llms.txt"), lines.join("\n"));
+}
+
+// ---------------------------------------------------------------------------
+// Site config
+// ---------------------------------------------------------------------------
+
+const latest = listReleases(DOCS_DIR).find((r) => r.status === "stable")!;
+
+export default withMermaid(
+  defineConfig({
+    lang: "en-US",
+    title: "TypeScript Docs",
+    titleTemplate: ":title · TypeScript Docs",
+    description:
+      "Readable, up-to-date TypeScript documentation: the handbook, language reference, modules, tsconfig, and every release from 1.1 to " +
+      latest.version +
+      ".",
+    cleanUrls: true,
+    lastUpdated: true,
+    srcExclude: ["**/diagrams/*.md", "README.md"],
+    sitemap: { hostname: SITE },
+
+    head: [
+      ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+      ["link", { rel: "icon", type: "image/png", href: "/ts-logo.png" }],
+      ["meta", { name: "theme-color", content: "#3178c6" }],
+      ["meta", { property: "og:type", content: "website" }],
+      ["meta", { property: "og:site_name", content: "TypeScript Docs" }],
+      ["meta", { property: "og:image", content: `${SITE}/og.png` }],
+      ["meta", { name: "twitter:card", content: "summary_large_image" }],
+      // kadarla platform analytics: first-party, cookieless (kadarla.com/apps/typescriptdocs).
+      ["script", { defer: "", src: "https://kadarla.com/k.js" }],
+      [
+        "script",
+        { async: "", defer: "", "data-website-id": "2b6ca2bd-39fc-4ae6-bed7-e8a94b2c3f70", src: "https://cloud.umami.is/script.js" },
+      ],
+    ],
+
+    transformPageData(page) {
+      const canonical = `${SITE}/${page.relativePath.replace(/(index)?\.md$/, "")}`;
+      page.frontmatter.head ??= [];
+      page.frontmatter.head.push(
+        ["link", { rel: "canonical", href: canonical }],
+        ["meta", { property: "og:url", content: canonical }],
+        ["meta", { property: "og:title", content: page.title ? `${page.title} · TypeScript Docs` : "TypeScript Docs" }],
+      );
+      const description = page.frontmatter.description ?? page.frontmatter.oneline;
+      if (description) {
+        page.description = description;
+        page.frontmatter.head.push(["meta", { property: "og:description", content: description }]);
+      }
+    },
+
+    buildEnd: writeExtras,
+
+    markdown: {
+      theme: { light: "github-light", dark: "github-dark-dimmed" },
+      codeTransformers: [
+        transformerTwoslash({
+          explicitTrigger: true,
+          twoslashOptions: {
+            compilerOptions: {
+              target: ScriptTarget.ES2017,
+              module: ModuleKind.CommonJS,
+              moduleResolution: ModuleResolutionKind.Node10,
+              types: ["express"],
+              // TS 6.0 deprecates options twoslash still uses (Node10
+              // resolution, baseUrl). Silence them at the renderer only.
+              ignoreDeprecations: "6.0",
+            },
           },
+        }) as any,
+      ],
+      languages: ["js", "jsx", "ts", "tsx"] as any,
+      config(md) {
+        // Most pages carry their title only in frontmatter (a leftover of the
+        // typescriptlang.org source), so they rendered with no heading at all.
+        // Give every such page an <h1>, and its one-line summary as a lead.
+        md.core.ruler.push("page_title", (state) => {
+          const fm = state.env?.frontmatter;
+          if (!fm?.title || fm.layout === "home" || fm.layout === "page") return;
+          const first = state.tokens[0];
+          if (first?.type === "heading_open" && first.tag === "h1") return;
+
+          const open = new state.Token("heading_open", "h1", 1);
+          open.block = true;
+          open.markup = "#";
+          const inline = new state.Token("inline", "", 0);
+          inline.content = fm.title;
+          const text = new state.Token("text", "", 0);
+          text.content = fm.title;
+          inline.children = [text];
+          const close = new state.Token("heading_close", "h1", -1);
+          close.block = true;
+          close.markup = "#";
+
+          const injected = [open, inline, close];
+          const lead = typeof fm.oneline === "string" ? fm.oneline.trim() : "";
+          if (fm.version) {
+            const meta = new state.Token("html_block", "", 0);
+            meta.content = "<ReleaseMeta />\n";
+            injected.push(meta);
+          } else if (lead) {
+            const p = new state.Token("html_block", "", 0);
+            p.content = `<p class="lead">${md.utils.escapeHtml(lead.replace(/\.$/, ""))}.</p>\n`;
+            injected.push(p);
+          }
+          state.tokens.unshift(...injected);
+        });
+
+        const fence = md.renderer.rules.fence!;
+        md.renderer.rules.fence = (tokens, idx, options, env, self) => {
+          const html = fence(tokens, idx, options, env, self);
+          const token = tokens[idx];
+          const lang = token.info.trim().split(/\s+/)[0].toLowerCase();
+          if (!PLAYGROUND_LANGS.has(lang) || token.content.length > 6000) return html;
+          const href = playgroundUrl(token.content, lang);
+          const link = `<a class="play" href="${href}" target="_blank" rel="noopener" title="Open in TypeScript Playground"><span>Playground</span></a>`;
+          return html.replace(/(<span class="lang">[^<]*<\/span>)/, `$1${link}`);
+        };
+      },
+    },
+
+    themeConfig: {
+      logo: { src: "/logo.svg", alt: "" },
+      siteTitle: "TypeScript Docs",
+
+      nav: [
+        {
+          text: "Learn",
+          activeMatch: "^/(get-started|handbook|tutorials)/",
+          items: [
+            { text: "Get Started", link: "/get-started/" },
+            { text: "The Handbook", link: "/handbook/the-handbook" },
+            { text: "Tutorials", link: "/tutorials/migrating-from-javascript" },
+          ],
         },
-      }) as any,
-    ],
-    languages: ["js", "jsx", "ts", "tsx"] as any,
-  },
+        {
+          text: "Reference",
+          activeMatch: "^/(reference|modules-reference|declaration-files|javascript|project-config)/",
+          items: [
+            { text: "Language Reference", link: "/reference/utility-types" },
+            { text: "Modules Reference", link: "/modules-reference/introduction" },
+            { text: "tsconfig.json", link: "/project-config/tsconfig-json" },
+            { text: "Compiler Options", link: "/project-config/compiler-options" },
+            { text: "Declaration Files", link: "/declaration-files/introduction" },
+            { text: "JavaScript & JSDoc", link: "/javascript/intro-to-js-with-ts" },
+          ],
+        },
+        { text: "Releases", link: "/release-notes/", activeMatch: "^/release-notes/" },
+        { text: "Playground", link: "https://www.typescriptlang.org/play" },
+      ],
 
-  themeConfig: {
-    logo: "/ts-logo.png",
+      sidebar: sidebars(),
+      outline: { level: [2, 3], label: "On this page" },
+      externalLinkIcon: true,
 
-    nav: [
-      {
-        text: "Learn",
-        items: [
-          { text: "Get Started", link: "/get-started/" },
-          { text: "Handbook", link: "/handbook/the-handbook" },
-          { text: "Tutorials", link: "/tutorials/migrating-from-javascript" },
-        ],
+      search: {
+        provider: "local",
+        options: {
+          detailedView: true,
+          miniSearch: { searchOptions: { fuzzy: 0.15, prefix: true, boost: { title: 4, text: 1, titles: 2 } } },
+        },
       },
-      {
-        text: "Reference",
-        items: [
-          { text: "Language Reference", link: "/reference/utility-types" },
-          {
-            text: "Modules Reference",
-            link: "/modules-reference/introduction",
-          },
-          { text: "JavaScript", link: "/javascript/intro-to-js-with-ts" },
-          {
-            text: "Declaration Files",
-            link: "/declaration-files/introduction",
-          },
-          {
-            text: "Project Configuration",
-            link: "/project-config/tsconfig.json",
-          },
-        ],
+
+      socialLinks: [{ icon: "github", link: REPO }],
+
+      footer: {
+        message: `Community-maintained and <a href="${REPO}">open source</a>. Not affiliated with Microsoft.`,
+        copyright: "MIT Licensed",
       },
-      { text: "Releases", link: "/release-notes/" },
-      {
-        text: "Playground",
-        link: "https://www.typescriptlang.org/play",
-      },
-    ],
 
-    sidebar: buildSidebars(),
-
-    outline: {
-      level: [2, 3],
-      label: "On this page",
+      editLink: { pattern: `${REPO}/edit/main/docs/:path`, text: "Suggest an edit" },
+      lastUpdated: { text: "Updated", formatOptions: { dateStyle: "medium" } },
+      docFooter: { prev: "Previous", next: "Next" },
     },
 
-    search: {
-      provider: "local",
-      options: {
-        detailedView: true,
-      },
+    vite: {
+      optimizeDeps: { include: ["mermaid"] },
+      build: { chunkSizeWarningLimit: 4000 },
     },
 
-    socialLinks: [
-      { icon: "github", link: "https://github.com/chan27-2/typescriptdocs" },
-    ],
-
-    footer: {
-      message:
-        "Made with ♥︎ by <a href='https://github.com/chan27-2'>Chan27-2</a>",
-      copyright: "MIT Licensed · Community-driven TypeScript documentation",
-    },
-
-    editLink: {
-      pattern:
-        "https://github.com/chan27-2/typescriptdocs/edit/main/docs/:path",
-      text: "Edit this page on GitHub",
-    },
-
-    lastUpdated: {
-      text: "Last updated",
-    },
-  },
-
-  vite: {
-    optimizeDeps: {
-      include: ["mermaid"],
-    },
-  },
-
-  ignoreDeadLinks: true,
-
-  transformHead: () => [
-    [
-      "script",
-      {
-        async: "true",
-        defer: "true",
-        "data-website-id": "2b6ca2bd-39fc-4ae6-bed7-e8a94b2c3f70",
-        src: "https://cloud.umami.is/script.js",
-      },
-    ],
-  ],
-});
-
-export default withMermaid(vitepressConfig);
+    ignoreDeadLinks: [/^https?:\/\/localhost/],
+  }),
+);

@@ -68,7 +68,7 @@ pt.x = "0";
 
 #### `--strictPropertyInitialization`
 
-The [`strictPropertyInitialization`](/tsconfig#strictPropertyInitialization) setting controls whether class fields need to be initialized in the constructor.
+The [`strictPropertyInitialization`](https://www.typescriptlang.org/tsconfig/#strictPropertyInitialization) setting controls whether class fields need to be initialized in the constructor.
 
 ```ts twoslash
 // @errors: 2564
@@ -280,7 +280,7 @@ class Thing {
 
 ### Index Signatures
 
-Classes can declare index signatures; these work the same as [Index Signatures for other object types](/docs/handbook/2/objects.html#index-signatures):
+Classes can declare index signatures; these work the same as [Index Signatures for other object types](/handbook/object-types#index-signatures):
 
 ```ts twoslash
 class MyClass {
@@ -486,7 +486,7 @@ b.greet();
 
 #### Type-only Field Declarations
 
-When `target >= ES2022` or [`useDefineForClassFields`](/tsconfig#useDefineForClassFields) is `true`, class fields are initialized after the parent class constructor completes, overwriting any value set by the parent class. This can be a problem when you only want to re-declare a more accurate type for an inherited field. To handle these cases, you can write `declare` to indicate to TypeScript that there should be no runtime effect for this field declaration.
+When `target >= ES2022` or [`useDefineForClassFields`](https://www.typescriptlang.org/tsconfig/#useDefineForClassFields) is `true`, class fields are initialized after the parent class constructor completes, overwriting any value set by the parent class. This can be a problem when you only want to re-declare a more accurate type for an inherited field. To handle these cases, you can write `declare` to indicate to TypeScript that there should be no runtime effect for this field declaration.
 
 ```ts twoslash
 interface Animal {
@@ -1268,7 +1268,7 @@ const m = new someClass("Hello, world");
 
 ## Constructor Signatures
 
-JavaScript classes are instantiated with the `new` operator. Given the type of a class itself, the [InstanceType](/docs/handbook/utility-types.html#instancetypetype) utility type models this operation.
+JavaScript classes are instantiated with the `new` operator. Given the type of a class itself, the [InstanceType](/reference/utility-types#instancetypetype) utility type models this operation.
 
 ```ts twoslash
 class Point {

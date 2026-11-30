@@ -55,10 +55,10 @@ Let's create a bare-bones one for our project:
 
 Here we're specifying a few things to TypeScript:
 
-1. Read in any files it understands in the `src` directory (with [`include`](/tsconfig#include)).
-2. Accept JavaScript files as inputs (with [`allowJs`](/tsconfig#allowJs)).
-3. Emit all of the output files in `built` (with [`outDir`](/tsconfig#outDir)).
-4. Translate newer JavaScript constructs down to an older version like ECMAScript 5 (using [`target`](/tsconfig#target)).
+1. Read in any files it understands in the `src` directory (with [`include`](https://www.typescriptlang.org/tsconfig/#include)).
+2. Accept JavaScript files as inputs (with [`allowJs`](https://www.typescriptlang.org/tsconfig/#allowJs)).
+3. Emit all of the output files in `built` (with [`outDir`](https://www.typescriptlang.org/tsconfig/#outDir)).
+4. Translate newer JavaScript constructs down to an older version like ECMAScript 5 (using [`target`](https://www.typescriptlang.org/tsconfig/#target)).
 
 At this point, if you try running `tsc` at the root of your project, you should see output files in the `built` directory.
 The layout of files in `built` should look identical to the layout of `src`.
@@ -70,10 +70,10 @@ Even at this point you can get some great benefits from TypeScript understanding
 If you open up an editor like [VS Code](https://code.visualstudio.com) or [Visual Studio](https://visualstudio.com), you'll see that you can often get some tooling support like completion.
 You can also catch certain bugs with options like:
 
-- [`noImplicitReturns`](/tsconfig#noImplicitReturns) which prevents you from forgetting to return at the end of a function.
-- [`noFallthroughCasesInSwitch`](/tsconfig#noFallthroughCasesInSwitch) which is helpful if you never want to forget a `break` statement between `case`s in a `switch` block.
+- [`noImplicitReturns`](https://www.typescriptlang.org/tsconfig/#noImplicitReturns) which prevents you from forgetting to return at the end of a function.
+- [`noFallthroughCasesInSwitch`](https://www.typescriptlang.org/tsconfig/#noFallthroughCasesInSwitch) which is helpful if you never want to forget a `break` statement between `case`s in a `switch` block.
 
-TypeScript will also warn about unreachable code and labels, which you can disable with [`allowUnreachableCode`](/tsconfig#allowUnreachableCode) and [`allowUnusedLabels`](/tsconfig#allowUnusedLabels) respectively.
+TypeScript will also warn about unreachable code and labels, which you can disable with [`allowUnreachableCode`](https://www.typescriptlang.org/tsconfig/#allowUnreachableCode) and [`allowUnusedLabels`](https://www.typescriptlang.org/tsconfig/#allowUnusedLabels) respectively.
 
 ## Integrating with Build Tools
 
@@ -83,7 +83,7 @@ Each build tool is different, but we'll do our best to cover the gist of things.
 
 ### Gulp
 
-If you're using Gulp in some fashion, we have a tutorial on [using Gulp](/docs/handbook/gulp.html) with TypeScript, and integrating with common build tools like Browserify, Babelify, and Uglify.
+If you're using Gulp in some fashion, we have a tutorial on [using Gulp](/tutorials/gulp) with TypeScript, and integrating with common build tools like Browserify, Babelify, and Uglify.
 You can read more there.
 
 ### Webpack
@@ -129,7 +129,7 @@ module.exports = {
 
 It's important to note that ts-loader will need to run before any other loader that deals with `.js` files.
 
-You can see an example of using Webpack in our [tutorial on React and Webpack](/docs/handbook/react-&-webpack.html).
+You can see an example of using Webpack in our [tutorial on React and Webpack](/tutorials/react).
 
 ## Moving to TypeScript Files
 
@@ -147,11 +147,11 @@ You should think of these the same way you'd think of red squiggles in an editor
 TypeScript will still translate your code, just like Word will still let you print your documents.
 
 If that sounds too lax for you, you can tighten that behavior up.
-If, for instance, you _don't_ want TypeScript to compile to JavaScript in the face of errors, you can use the [`noEmitOnError`](/tsconfig#noEmitOnError) option.
+If, for instance, you _don't_ want TypeScript to compile to JavaScript in the face of errors, you can use the [`noEmitOnError`](https://www.typescriptlang.org/tsconfig/#noEmitOnError) option.
 In that sense, TypeScript has a dial on its strictness, and you can turn that knob up as high as you want.
 
 If you plan on using the stricter settings that are available, it's best to turn them on now (see [Getting Stricter Checks](#getting-stricter-checks) below).
-For instance, if you never want TypeScript to silently infer `any` for a type without you explicitly saying so, you can use [`noImplicitAny`](/tsconfig#noImplicitAny) before you start modifying your files.
+For instance, if you never want TypeScript to silently infer `any` for a type without you explicitly saying so, you can use [`noImplicitAny`](https://www.typescriptlang.org/tsconfig/#noImplicitAny) before you start modifying your files.
 While it might feel somewhat overwhelming, the long-term gains become apparent much more quickly.
 
 ### Weeding out Errors
@@ -180,7 +180,7 @@ declare function define(...args: any[]): any;
 
 it's better to get rid of those calls and use TypeScript syntax for imports.
 
-First, you'll need to enable some module system by setting TypeScript's [`module`](/tsconfig#module) option.
+First, you'll need to enable some module system by setting TypeScript's [`module`](https://www.typescriptlang.org/tsconfig/#module) option.
 Valid options are `commonjs`, `amd`, `system`, and `umd`.
 
 If you had the following Node/CommonJS code:
@@ -218,7 +218,7 @@ If TypeScript complains about a package like `lodash`, you can just write
 npm install -S @types/lodash
 ```
 
-If you're using a module option other than `commonjs`, you'll need to set your [`moduleResolution`](/tsconfig#moduleResolution) option to `node`.
+If you're using a module option other than `commonjs`, you'll need to set your [`moduleResolution`](https://www.typescriptlang.org/tsconfig/#moduleResolution) option to `node`.
 
 After that, you'll be able to import lodash with no issues, and get accurate completions.
 
@@ -377,15 +377,15 @@ Once you've converted your codebase to TypeScript, you can start enabling these 
 There are certain cases where TypeScript can't figure out what certain types should be.
 To be as lenient as possible, it will decide to use the type `any` in its place.
 While this is great for migration, using `any` means that you're not getting any type safety, and you won't get the same tooling support you'd get elsewhere.
-You can tell TypeScript to flag these locations down and give an error with the [`noImplicitAny`](/tsconfig#noImplicitAny) option.
+You can tell TypeScript to flag these locations down and give an error with the [`noImplicitAny`](https://www.typescriptlang.org/tsconfig/#noImplicitAny) option.
 
 #### Strict `null` & `undefined` Checks
 
 By default, TypeScript assumes that `null` and `undefined` are in the domain of every type.
 That means anything declared with the type `number` could be `null` or `undefined`.
-Since `null` and `undefined` are such a frequent source of bugs in JavaScript and TypeScript, TypeScript has the [`strictNullChecks`](/tsconfig#strictNullChecks) option to spare you the stress of worrying about these issues.
+Since `null` and `undefined` are such a frequent source of bugs in JavaScript and TypeScript, TypeScript has the [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) option to spare you the stress of worrying about these issues.
 
-When [`strictNullChecks`](/tsconfig#strictNullChecks) is enabled, `null` and `undefined` get their own types called `null` and `undefined` respectively.
+When [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) is enabled, `null` and `undefined` get their own types called `null` and `undefined` respectively.
 Whenever anything is _possibly_ `null`, you can use a union type with the original type.
 So for instance, if something could be a `number` or `null`, you'd write the type out as `number | null`.
 
@@ -399,7 +399,7 @@ foo.length; // error - 'foo' is possibly 'null'
 foo!.length; // okay - 'foo!' just has type 'string[]'
 ```
 
-As a heads up, when using [`strictNullChecks`](/tsconfig#strictNullChecks), your dependencies may need to be updated to use [`strictNullChecks`](/tsconfig#strictNullChecks) as well.
+As a heads up, when using [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks), your dependencies may need to be updated to use [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) as well.
 
 #### No Implicit `any` for `this`
 
@@ -427,7 +427,7 @@ Point.prototype.distanceFromOrigin = function () {
 ```
 
 This has the same problems we mentioned above - we could easily have misspelled `getDistance` and not gotten an error.
-For this reason, TypeScript has the [`noImplicitThis`](/tsconfig#noImplicitThis) option.
+For this reason, TypeScript has the [`noImplicitThis`](https://www.typescriptlang.org/tsconfig/#noImplicitThis) option.
 When that option is set, TypeScript will issue an error when `this` is used without an explicit (or inferred) type.
 The fix is to use a `this`-parameter to give an explicit type in the interface or in the function itself:
 

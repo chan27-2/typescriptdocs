@@ -33,7 +33,7 @@ tsc app.ts util.ts --target esnext --outfile index.js
 
 ## Compiler Options
 
-**If you're looking for more information about the compiler options in a tsconfig, check out the [TSConfig Reference](/tsconfig)**
+**If you're looking for more information about the compiler options in a tsconfig, check out the [TSConfig Reference](https://www.typescriptlang.org/tsconfig)**
 
 <!-- Start of replacement  --><h3>CLI Commands</h3>
 <table class="cli-option" width="100%">
@@ -1550,6 +1550,6 @@ tsc app.ts util.ts --target esnext --outfile index.js
 
 ## Related
 
-- Every option is fully explained in the [TSConfig Reference](/tsconfig).
-- Learn how to use a [`tsconfig.json`](/docs/handbook/tsconfig-json.html) file.
-- Learn how to work in an [MSBuild project](/docs/handbook/compiler-options-in-msbuild.html).
+- Every option is fully explained in the [TSConfig Reference](https://www.typescriptlang.org/tsconfig).
+- Learn how to use a [`tsconfig.json`](/project-config/tsconfig-json) file.
+- Learn how to work in an [MSBuild project](/project-config/compiler-options-in-msbuild).
