@@ -210,7 +210,9 @@ export default withMermaid(
 
     head: [
       ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
-      ["link", { rel: "icon", type: "image/png", href: "/ts-logo.png" }],
+      ["link", { rel: "icon", type: "image/png", sizes: "192x192", href: "/icon-192.png" }],
+      ["link", { rel: "apple-touch-icon", href: "/apple-touch-icon.png" }],
+      ["meta", { name: "author", content: "Sai Chandan Kadarla" }],
       ["meta", { name: "theme-color", content: "#3178c6" }],
       ["meta", { property: "og:type", content: "website" }],
       ["meta", { property: "og:site_name", content: "TypeScript Docs" }],
@@ -354,7 +356,7 @@ export default withMermaid(
       socialLinks: [{ icon: "github", link: REPO }],
 
       footer: {
-        message: `Community-maintained and <a href="${REPO}">open source</a>. Not affiliated with Microsoft.`,
+        message: `Made by <a href="https://kadarla.com">Sai Chandan Kadarla</a> · <a href="${REPO}">Open source</a> · Not affiliated with Microsoft`,
         copyright: "MIT Licensed",
       },
 
