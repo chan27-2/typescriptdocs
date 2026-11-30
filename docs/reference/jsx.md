@@ -14,7 +14,7 @@ TypeScript supports embedding, type checking, and compiling JSX directly to Java
 In order to use JSX you must do two things.
 
 1. Name your files with a `.tsx` extension
-2. Enable the [`jsx`](/tsconfig#jsx) option
+2. Enable the [`jsx`](https://www.typescriptlang.org/tsconfig/#jsx) option
 
 TypeScript ships with several JSX modes: `preserve`, `react` (classic runtime), `react-jsx` (automatic runtime), `react-jsxdev` (automatic development runtime), and `react-native`.
 The `preserve` mode will keep the JSX as part of the output to be further consumed by another transform step (e.g. [Babel](https://babeljs.io/)).
@@ -30,9 +30,9 @@ The `react-native` mode is the equivalent of `preserve` in that it keeps all JSX
 | `react-jsx`    | `<div />` | `_jsx("div", {}, void 0);`                        | `.js`                 |
 | `react-jsxdev` | `<div />` | `_jsxDEV("div", {}, void 0, false, {...}, this);` | `.js`                 |
 
-You can specify this mode using either the [`jsx`](/tsconfig#jsx) command line flag or the corresponding option [`jsx` in your tsconfig.json](/tsconfig#jsx) file.
+You can specify this mode using either the [`jsx`](https://www.typescriptlang.org/tsconfig/#jsx) command line flag or the corresponding option [`jsx` in your tsconfig.json](https://www.typescriptlang.org/tsconfig/#jsx) file.
 
-> \*Note: You can specify the JSX factory function to use when targeting react JSX emit with [`jsxFactory`](/tsconfig#jsxFactory) option (defaults to `React.createElement`)
+> \*Note: You can specify the JSX factory function to use when targeting react JSX emit with [`jsxFactory`](https://www.typescriptlang.org/tsconfig/#jsxFactory) option (defaults to `React.createElement`)
 
 ## The `as` operator
 
@@ -514,6 +514,6 @@ class MyComponent extends React.Component<Props, {}> {
 
 There are multiple compiler flags which can be used to customize your JSX, which work as both a compiler flag and via inline per-file pragmas. To learn more see their tsconfig reference pages:
 
-- [`jsxFactory`](/tsconfig#jsxFactory)
-- [`jsxFragmentFactory`](/tsconfig#jsxFragmentFactory)
-- [`jsxImportSource`](/tsconfig#jsxImportSource)
+- [`jsxFactory`](https://www.typescriptlang.org/tsconfig/#jsxFactory)
+- [`jsxFragmentFactory`](https://www.typescriptlang.org/tsconfig/#jsxFragmentFactory)
+- [`jsxImportSource`](https://www.typescriptlang.org/tsconfig/#jsxImportSource)

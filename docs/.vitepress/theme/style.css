@@ -1,139 +1,503 @@
-/**
- * Customize default theme styling by overriding CSS variables:
- * https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
+/*
+ * TypeScript Docs design tokens.
+ *
+ *   ink       #0E1726  text, dark surfaces
+ *   paper     #FBFCFE  page background (cool, never cream)
+ *   ts        #3178C6  TypeScript blue: links, brand, focus
+ *   ts-bright #7FB2FF  the same blue, lifted for dark backgrounds
+ *   squiggle  #E5484D  reserved for errors: the compiler's red underline
+ *
+ *   Display: Schibsted Grotesk · Body: Geist · Code: Geist Mono
  */
 
-/**
- * Colors
- *
- * Each colors have exact same color scale system with 3 levels of solid
- * colors with different brightness, and 1 soft color.
- *
- * - `XXX-1`: The most solid color used mainly for colored text. It must
- *   satisfy the contrast ratio against when used on top of `XXX-soft`.
- *
- * - `XXX-2`: The color used mainly for hover state of the button.
- *
- * - `XXX-3`: The color for solid background, such as bg color of the button.
- *   It must satisfy the contrast ratio with pure white (#ffffff) text on
- *   top of it.
- *
- * - `XXX-soft`: The color used for subtle background such as custom container
- *   or badges. It must satisfy the contrast ratio when putting `XXX-1` colors
- *   on top of it.
- *
- *   The soft color must be semi transparent alpha channel. This is crucial
- *   because it allows adding multiple "soft" colors on top of each other
- *   to create a accent, such as when having inline code block inside
- *   custom containers.
- *
- * - `default`: The color used purely for subtle indication without any
- *   special meanings attached to it such as bg color for menu hover state.
- *
- * - `brand`: Used for primary brand colors, such as link text, button with
- *   brand theme, etc.
- *
- * - `tip`: Used to indicate useful information. The default theme uses the
- *   brand color for this by default.
- *
- * - `warning`: Used to indicate warning to the users. Used in custom
- *   container, badges, etc.
- *
- * - `danger`: Used to show error, or dangerous message to the users. Used
- *   in custom container, badges, etc.
- * -------------------------------------------------------------------------- */
-
 :root {
-  --vp-c-default-1: var(--vp-c-gray-1);
-  --vp-c-default-2: var(--vp-c-gray-2);
-  --vp-c-default-3: var(--vp-c-gray-3);
-  --vp-c-default-soft: var(--vp-c-gray-soft);
+  --ink: #0e1726;
+  --paper: #fbfcfe;
+  --ts: #3178c6;
+  --ts-bright: #7fb2ff;
+  --squiggle: #e5484d;
 
-  --vp-c-brand-1: var(--vp-c-indigo-1);
-  --vp-c-brand-2: var(--vp-c-indigo-2);
-  --vp-c-brand-3: var(--vp-c-indigo-3);
-  --vp-c-brand-soft: var(--vp-c-indigo-soft);
+  --font-display: "Schibsted Grotesk Variable", "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --vp-font-family-base: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --vp-font-family-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --vp-c-bg: var(--paper);
+  --vp-c-bg-alt: #f3f6fa;
+  --vp-c-bg-soft: #eef2f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-divider: #e3e8ef;
+  --vp-c-border: #d5dce6;
+  --vp-c-gutter: #e3e8ef;
+
+  --vp-c-text-1: var(--ink);
+  --vp-c-text-2: #4a5668;
+  --vp-c-text-3: #7a8699;
+
+  --vp-c-brand-1: #2a6bb3;
+  --vp-c-brand-2: var(--ts);
+  --vp-c-brand-3: var(--ts);
+  --vp-c-brand-soft: rgba(49, 120, 198, 0.1);
 
   --vp-c-tip-1: var(--vp-c-brand-1);
-  --vp-c-tip-2: var(--vp-c-brand-2);
-  --vp-c-tip-3: var(--vp-c-brand-3);
   --vp-c-tip-soft: var(--vp-c-brand-soft);
+  --vp-c-danger-1: #c9353b;
+  --vp-c-danger-soft: rgba(229, 72, 77, 0.1);
 
-  --vp-c-warning-1: var(--vp-c-yellow-1);
-  --vp-c-warning-2: var(--vp-c-yellow-2);
-  --vp-c-warning-3: var(--vp-c-yellow-3);
-  --vp-c-warning-soft: var(--vp-c-yellow-soft);
+  --vp-button-brand-bg: var(--ts);
+  --vp-button-brand-hover-bg: #2a6bb3;
+  --vp-button-brand-active-bg: #255f9f;
 
-  --vp-c-danger-1: var(--vp-c-red-1);
-  --vp-c-danger-2: var(--vp-c-red-2);
-  --vp-c-danger-3: var(--vp-c-red-3);
-  --vp-c-danger-soft: var(--vp-c-red-soft);
+  --vp-code-font-size: 0.875em;
+  --vp-code-line-height: 1.7;
+  --vp-code-block-bg: #f4f7fb;
+  --vp-code-block-divider-color: var(--vp-c-divider);
+  --vp-code-bg: rgba(49, 120, 198, 0.08);
+  --vp-code-color: #1f4f85;
+  --vp-code-copy-code-bg: var(--vp-c-bg-elv);
+  --vp-code-copy-code-hover-bg: var(--vp-c-bg-elv);
+  --vp-code-copy-code-border-color: var(--vp-c-divider);
+  --vp-code-copy-code-hover-border-color: var(--vp-c-border);
+
+  --vp-nav-bg-color: rgba(251, 252, 254, 0.82);
+  --vp-sidebar-bg-color: var(--paper);
+  --vp-layout-max-width: 1480px;
+
+  --vp-custom-block-font-size: 15px;
+
+  --shadow-pop: 0 1px 2px rgba(14, 23, 38, 0.06), 0 8px 24px -6px rgba(14, 23, 38, 0.14);
 }
 
-/**
- * Component: Button
- * -------------------------------------------------------------------------- */
+.dark {
+  --vp-c-bg: #0b111c;
+  --vp-c-bg-alt: #0e1522;
+  --vp-c-bg-soft: #151e2e;
+  --vp-c-bg-elv: #131c2b;
+  --vp-c-divider: #1e293b;
+  --vp-c-border: #2a3649;
+  --vp-c-gutter: #070b13;
 
-:root {
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: var(--vp-c-white);
-  --vp-button-brand-bg: var(--vp-c-brand-3);
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: var(--vp-c-white);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: var(--vp-c-white);
-  --vp-button-brand-active-bg: var(--vp-c-brand-1);
+  --vp-c-text-1: #e6ebf2;
+  --vp-c-text-2: #a3aec0;
+  --vp-c-text-3: #6e7a8f;
+
+  --vp-c-brand-1: var(--ts-bright);
+  --vp-c-brand-2: #6aa3f5;
+  --vp-c-brand-3: var(--ts);
+  --vp-c-brand-soft: rgba(127, 178, 255, 0.12);
+  --vp-c-danger-1: #ff7b80;
+
+  --vp-code-block-bg: #0f1726;
+  --vp-code-bg: rgba(127, 178, 255, 0.1);
+  --vp-code-color: #b9d4ff;
+
+  --vp-nav-bg-color: rgba(11, 17, 28, 0.8);
+  --vp-sidebar-bg-color: #0b111c;
+
+  --shadow-pop: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
 }
 
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
+/* ------------------------------------------------------------------------
+ * Base
+ * --------------------------------------------------------------------- */
 
-:root {
-  --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #bd34fe 30%,
-    #41d1ff
-  );
-
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    #bd34fe 50%,
-    #47caff 50%
-  );
-  --vp-home-hero-image-filter: blur(44px);
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
 }
 
-@media (min-width: 640px) {
-  :root {
-    --vp-home-hero-image-filter: blur(56px);
+::selection {
+  background: rgba(49, 120, 198, 0.22);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ts);
+  outline-offset: 2px;
+}
+
+/* Frosted nav instead of a solid bar. */
+.VPNav .VPNavBar:not(.home.top) .content-body,
+.VPNavBar.has-sidebar .content-body {
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+}
+
+.VPNavBar .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 17px;
+}
+
+.VPNavBar .logo {
+  height: 26px;
+}
+
+/* ------------------------------------------------------------------------
+ * Sidebar: quieter, tighter, clear current item
+ * --------------------------------------------------------------------- */
+
+.VPSidebar .group + .group {
+  border-top: none;
+  padding-top: 4px;
+}
+
+.VPSidebarItem.level-0 > .item > .text,
+.VPSidebarItem.level-0 > .item > .link > .text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--vp-c-text-3);
+}
+
+.VPSidebarItem .link > .text {
+  font-size: 14px;
+}
+
+.VPSidebarItem.is-active > .item .link > .text {
+  font-weight: 600;
+}
+
+.VPSidebarItem.level-1.is-active > .item,
+.VPSidebarItem.level-2.is-active > .item {
+  position: relative;
+}
+
+.VPSidebarItem.level-1.is-active > .item::before,
+.VPSidebarItem.level-2.is-active > .item::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--vp-c-brand-1);
+}
+
+/* ------------------------------------------------------------------------
+ * Reading typography
+ * --------------------------------------------------------------------- */
+
+.vp-doc {
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+
+.vp-doc p,
+.vp-doc summary {
+  line-height: 1.75;
+}
+
+.vp-doc p,
+.vp-doc ul,
+.vp-doc ol {
+  margin: 18px 0;
+}
+
+.vp-doc li + li {
+  margin-top: 6px;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  font-family: var(--font-display);
+  color: var(--vp-c-text-1);
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+
+.vp-doc .lead {
+  margin: 0 0 32px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+  text-wrap: pretty;
+}
+
+.vp-doc h2 {
+  margin: 56px 0 16px;
+  padding-top: 28px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.vp-doc h3 {
+  margin: 36px 0 0;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.vp-doc h4 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.vp-doc a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--vp-c-brand-1) 35%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+.vp-doc a:hover {
+  text-decoration-color: currentColor;
+}
+
+.vp-doc .header-anchor {
+  text-decoration: none;
+}
+
+.vp-doc strong {
+  font-weight: 650;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc :not(pre) > code {
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.vp-doc a > code {
+  color: inherit;
+}
+
+.vp-doc blockquote {
+  border-left: 3px solid var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  border-radius: 0 10px 10px 0;
+  padding: 4px 18px;
+  margin: 24px 0;
+}
+
+.vp-doc blockquote > p {
+  color: var(--vp-c-text-1);
+  font-size: 15.5px;
+}
+
+.vp-doc table {
+  font-size: 14.5px;
+  border-radius: 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  font-family: var(--font-display);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-alt);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc tr:last-child td {
+  border-bottom: none;
+}
+
+.vp-doc tr {
+  background: transparent !important;
+}
+
+/* Custom containers: left rule + tint instead of a box. */
+.custom-block {
+  border-radius: 0 10px 10px 0;
+  border: none;
+  border-left: 3px solid currentColor;
+  padding: 14px 18px;
+}
+
+.custom-block.info {
+  color: var(--vp-c-text-3);
+}
+
+.custom-block.tip {
+  color: var(--vp-c-brand-1);
+}
+
+.custom-block.warning {
+  color: var(--vp-c-warning-1);
+}
+
+.custom-block.danger {
+  color: var(--squiggle);
+}
+
+.custom-block > * {
+  color: var(--vp-c-text-1);
+}
+
+.custom-block .custom-block-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: inherit;
+}
+
+/* ------------------------------------------------------------------------
+ * Code blocks
+ * --------------------------------------------------------------------- */
+
+.vp-doc div[class*="language-"] {
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  margin: 24px 0;
+}
+
+@media (max-width: 639px) {
+  .vp-doc div[class*="language-"] {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
   }
 }
 
-@media (min-width: 960px) {
-  :root {
-    --vp-home-hero-image-filter: blur(68px);
+.vp-doc div[class*="language-"] code {
+  font-variant-ligatures: none;
+}
+
+.vp-doc [class*="language-"] > span.lang {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  top: 6px;
+  right: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* "Open in Playground", added at build time next to each copy button. */
+.vp-doc [class*="language-"] > a.play {
+  position: absolute;
+  top: 12px;
+  right: 58px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--vp-code-copy-code-border-color);
+  border-radius: 6px;
+  background: var(--vp-code-copy-code-bg);
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-base);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.15s, border-color 0.15s;
+}
+
+.vp-doc [class*="language-"] > a.play::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.6-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* No external-link arrow: the play icon already says where this goes. */
+.vp-doc [class*="language-"] > a.play::after {
+  display: none !important;
+}
+
+.vp-doc [class*="language-"]:hover > a.play,
+.vp-doc [class*="language-"] > a.play:focus-visible {
+  opacity: 1;
+}
+
+.vp-doc [class*="language-"] > a.play:hover {
+  color: var(--vp-c-brand-1);
+  border-color: var(--vp-code-copy-code-hover-border-color);
+}
+
+@media (hover: none) {
+  .vp-doc [class*="language-"] > a.play {
+    opacity: 1;
+    top: auto;
+    bottom: 8px;
+    right: 8px;
+    height: 30px;
   }
 }
 
-/**
- * Component: Custom Block
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-text: var(--vp-c-text-1);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
-  --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
+/* Twoslash hover cards match the rest of the UI. */
+.v-popper--theme-twoslash .v-popper__inner {
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-pop) !important;
 }
 
-/**
- * Component: Algolia
- * -------------------------------------------------------------------------- */
-
-.DocSearch {
-  --docsearch-primary-color: var(--vp-c-brand-1) !important;
+/* Inline error messages wrap instead of running off the block. */
+.twoslash .twoslash-error-line {
+  box-sizing: border-box;
+  width: 0;
+  min-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 20px;
 }
 
+/* ------------------------------------------------------------------------
+ * Search, outline, footer
+ * --------------------------------------------------------------------- */
+
+.VPLocalSearchBox .shell {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-pop);
+}
+
+.VPDocAsideOutline .outline-title {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 12px;
+  color: var(--vp-c-text-3);
+}
+
+.VPDocAsideOutline .outline-link {
+  font-size: 13px;
+}
+
+.VPFooter {
+  border-top: 1px solid var(--vp-c-divider) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

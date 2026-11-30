@@ -1,33 +1,29 @@
 # TypeScript Docs
 
-A comprehensive, community-driven resource for TypeScript documentation.
+Readable, up-to-date TypeScript documentation at [typescriptdocs.com](https://typescriptdocs.com).
 
-## Overview
+- **The Handbook, Reference, Modules, Declaration Files and tsconfig docs**, with type hovers and inline compiler errors on code samples (via twoslash).
+- **Every release from 1.1 to the current beta**, on a searchable timeline: type a feature name to see when it landed.
+- **"Open in Playground" on every TypeScript/JavaScript sample.**
+- Fast local search (<kbd>⌘</kbd> <kbd>K</kbd>), light and dark themes, and an [`llms.txt`](https://typescriptdocs.com/llms.txt) index.
 
-TypeScriptDocs.com provides clear, detailed documentation for TypeScript, helping developers understand and effectively use TypeScript in their projects.
+A weekly GitHub Action watches npm for new TypeScript releases and opens a PR with the new release-notes page.
 
-## Features
-
-- Extensive handbook covering TypeScript fundamentals
-- Detailed API references
-- Guides for type manipulation and advanced concepts
-- Up-to-date project configuration documentation
-- Tutorials for beginners and advanced users
-
-## Getting Started
+## Development
 
 ```bash
-# Install dependencies
 pnpm install
-
-# Start the development server
-pnpm docs:dev
+pnpm docs:dev      # local dev server
+pnpm docs:build    # production build (fails on dead links)
+pnpm docs:preview  # serve the build
 ```
+
+Built with [VitePress](https://vitepress.dev) and a custom theme in `docs/.vitepress/theme`. Release metadata comes from the frontmatter of `docs/release-notes/*.md` (see `docs/.vitepress/releases.ts`).
 
 ## Contributing
 
-We welcome contributions! Please see our [CONTRIBUTING.md](CONTRIBUTING.md) for details on how to contribute.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details. 
+MIT. See [LICENSE](LICENSE). Not affiliated with Microsoft.

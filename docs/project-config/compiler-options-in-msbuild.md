@@ -12,7 +12,7 @@ When you have an MSBuild based project which utilizes TypeScript such as an ASP.
 
 We recommend using a `tsconfig.json` for your project when possible. To add one to an existing project, add a new item to your project which is called a "TypeScript JSON Configuration File" in modern versions of Visual Studio.
 
-The new `tsconfig.json` will then be used as the source of truth for TypeScript-specific build information like files and configuration. You can learn [about how TSConfigs works here](/docs/handbook/tsconfig-json.html) and there is a [comprehensive reference here](/tsconfig).
+The new `tsconfig.json` will then be used as the source of truth for TypeScript-specific build information like files and configuration. You can learn [about how TSConfigs works here](/project-config/tsconfig-json) and there is a [comprehensive reference here](https://www.typescriptlang.org/tsconfig).
 
 ## Using Project Settings
 
@@ -25,7 +25,7 @@ You can also define the configuration for TypeScript inside you project's settin
 </PropertyGroup>
 ```
 
-There is a series of mappings for common TypeScript settings, these are settings which map directly to [TypeScript cli options](/docs/handbook/compiler-options.html) and are used to help you write a more understandable project file. You can use the [TSConfig reference](/tsconfig) to get more information on what values and defaults are for each mapping.
+There is a series of mappings for common TypeScript settings, these are settings which map directly to [TypeScript cli options](/project-config/compiler-options) and are used to help you write a more understandable project file. You can use the [TSConfig reference](https://www.typescriptlang.org/tsconfig) to get more information on what values and defaults are for each mapping.
 
 <h3>CLI Mappings</h3>
 
@@ -550,7 +550,7 @@ There is a series of mappings for common TypeScript settings, these are settings
 
 Because the MSBuild system passes arguments directly to the TypeScript CLI, you can use the option `TypeScriptAdditionalFlags` to provide specific flags which don't have a mapping above.
 
-For example, this would turn on [`noPropertyAccessFromIndexSignature`](/tsconfig#noPropertyAccessFromIndexSignature):
+For example, this would turn on [`noPropertyAccessFromIndexSignature`](https://www.typescriptlang.org/tsconfig/#noPropertyAccessFromIndexSignature):
 
 ```xml
 <TypeScriptAdditionalFlags> $(TypeScriptAdditionalFlags) --noPropertyAccessFromIndexSignature</TypeScriptAdditionalFlags>
@@ -593,4 +593,4 @@ This should give you all the editing support, but not the build when you hit F5.
 ### TypeScriptEnableIncrementalMSBuild (TypeScript 4.2 Beta and later)
 
 By default, MSBuild will attempt to only run the TypeScript compiler when the project's source files have been updated since the last compilation.
-However, if this behavior is causing issues, such as when TypeScript's [`incremental`](/tsconfig#incremental) option is enabled, set `<TypeScriptEnableIncrementalMSBuild>false</TypeScriptEnableIncrementalMSBuild>` to ensure the TypeScript compiler is invoked with every run of MSBuild.
+However, if this behavior is causing issues, such as when TypeScript's [`incremental`](https://www.typescriptlang.org/tsconfig/#incremental) option is enabled, set `<TypeScriptEnableIncrementalMSBuild>false</TypeScriptEnableIncrementalMSBuild>` to ensure the TypeScript compiler is invoked with every run of MSBuild.

@@ -52,7 +52,7 @@ Documentation tags work in both TypeScript and JavaScript.
 The meaning is usually the same, or a superset, of the meaning of the tag given at [jsdoc.app](https://jsdoc.app).
 The code below describes the differences and gives some example usage of each tag.
 
-**Note:** You can use [the playground to explore JSDoc support](/play?useJavaScript=truee=4#example/jsdoc-support).
+**Note:** You can use [the playground to explore JSDoc support](https://www.typescriptlang.org/play?useJavaScript=truee=4#example/jsdoc-support).
 
 ## Types
 
@@ -64,7 +64,7 @@ You can reference types with the "@type" tag. The type can be:
 2. Declared in a TypeScript declaration, either global or imported.
 3. Declared in a JSDoc [`@typedef`](#typedef-callback-and-param) tag.
 
-You can use most JSDoc type syntax and any TypeScript syntax, from [the most basic like `string`](/docs/handbook/2/basic-types.html) to [the most advanced, like conditional types](/docs/handbook/2/conditional-types.html).
+You can use most JSDoc type syntax and any TypeScript syntax, from [the most basic like `string`](/handbook/basics) to [the most advanced, like conditional types](/handbook/type-manipulation/conditional-types).
 
 ```js twoslash
 /**
@@ -421,7 +421,7 @@ let c = new Cache();
 
 ### `@satisfies`
 
-`@satisfies` provides access to the postfix [operator `satisfies`](/docs/handbook/release-notes/typescript-4-9.html) in TypeScript. Satisfies is used to declare that a value implements a type but does not affect the type of the value.
+`@satisfies` provides access to the postfix [operator `satisfies`](/release-notes/typescript-4-9) in TypeScript. Satisfies is used to declare that a value implements a type but does not affect the type of the value.
 
 ```js twoslash
 // @errors: 1360
@@ -620,7 +620,7 @@ c.size;
 var result = C(1);
 ```
 
-> Note: Error messages only show up in JS codebases with [a JSConfig](/docs/handbook/tsconfig-json.html) and [`checkJs`](/tsconfig#checkJs) enabled.
+> Note: Error messages only show up in JS codebases with [a JSConfig](/project-config/tsconfig-json) and [`checkJs`](https://www.typescriptlang.org/tsconfig/#checkJs) enabled.
 
 With `@constructor`, `this` is checked inside the constructor function `C`, so you will get suggestions for the `initialize` method and an error if you pass it a number. Your editor may also show warnings if you call `C` instead of constructing it.
 
@@ -832,7 +832,7 @@ var wrong;
 var right;
 ```
 
-Nullable types only have meaning if [`strictNullChecks`](/tsconfig#strictNullChecks) is on:
+Nullable types only have meaning if [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) is on:
 
 ```js twoslash
 /**

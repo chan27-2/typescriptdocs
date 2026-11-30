@@ -27,7 +27,7 @@ deprecation_redirects: [
 ]
 ---
 
-This page lists some of the more advanced ways in which you can model types, it works in tandem with the [Utility Types](/docs/handbook/utility-types.html) doc which includes types which are included in TypeScript and available globally.
+This page lists some of the more advanced ways in which you can model types, it works in tandem with the [Utility Types](/reference/utility-types) doc which includes types which are included in TypeScript and available globally.
 
 ## Type Guards and Differentiating Types
 
@@ -256,14 +256,14 @@ in that order.
 ## Nullable types
 
 TypeScript has two special types, `null` and `undefined`, that have the values null and undefined respectively.
-We mentioned these briefly in [the Basic Types section](/docs/handbook/basic-types.html).
+We mentioned these briefly in [the Basic Types section](/handbook/everyday-types).
 
 By default, the type checker considers `null` and `undefined` assignable to anything.
 Effectively, `null` and `undefined` are valid values of every type.
 That means it's not possible to _stop_ them from being assigned to any type, even when you would like to prevent it.
 The inventor of `null`, Tony Hoare, calls this his ["billion dollar mistake"](https://wikipedia.org/wiki/Null_pointer#History).
 
-The [`strictNullChecks`](/tsconfig#strictNullChecks) flag fixes this: when you declare a variable, it doesn't automatically include `null` or `undefined`.
+The [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks) flag fixes this: when you declare a variable, it doesn't automatically include `null` or `undefined`.
 You can include them explicitly using a union type:
 
 ```ts twoslash
@@ -280,11 +280,11 @@ stringOrNull = undefined;
 Note that TypeScript treats `null` and `undefined` differently in order to match JavaScript semantics.
 `string | null` is a different type than `string | undefined` and `string | undefined | null`.
 
-From TypeScript 3.7 and onwards, you can use [optional chaining](/docs/handbook/release-notes/typescript-3-7.html#optional-chaining) to simplify working with nullable types.
+From TypeScript 3.7 and onwards, you can use [optional chaining](/release-notes/typescript-3-7#optional-chaining) to simplify working with nullable types.
 
 ### Optional parameters and properties
 
-With [`strictNullChecks`](/tsconfig#strictNullChecks), an optional parameter automatically adds `| undefined`:
+With [`strictNullChecks`](https://www.typescriptlang.org/tsconfig/#strictNullChecks), an optional parameter automatically adds `| undefined`:
 
 ```ts twoslash
 // @errors: 2345
@@ -398,7 +398,7 @@ type Tree<T> = {
 };
 ```
 
-Together with [intersection](/docs/handbook/unions-and-intersections.html) types, we can make some pretty mind-bending types:
+Together with [intersection](/handbook/everyday-types) types, we can make some pretty mind-bending types:
 
 ```ts twoslash
 declare function getDriversLicenseQueue(): LinkedList<Person>;
@@ -1197,4 +1197,4 @@ type ReturnType<T extends AnyFunction> = T extends (...args: any[]) => infer R
 
 ## Predefined conditional types
 
-TypeScript adds several predefined conditional types, you can find the full list and examples in [Utility Types](/docs/handbook/utility-types.html).
+TypeScript adds several predefined conditional types, you can find the full list and examples in [Utility Types](/reference/utility-types).

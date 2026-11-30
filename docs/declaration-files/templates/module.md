@@ -28,7 +28,7 @@ export function getArrayLength(arr: any[]): number;
 export const maxInterval: 12;
 ```
 
-The TypeScript playground can show you the `.d.ts` equivalent for JavaScript code. You can [try it yourself here](/play?useJavaScript=true#code/GYVwdgxgLglg9mABAcwKZQIICcsEMCeAMqmMlABYAUuOAlIgN6IBQiiW6IWSNWAdABsSZcswC+zCAgDOURAFtcADwAq5GKUQBeRAEYATM2by4AExBC+qJQAc4WKNO2NWKdNjxFhFADSvFquqk4sxAA).
+The TypeScript playground can show you the `.d.ts` equivalent for JavaScript code. You can [try it yourself here](https://www.typescriptlang.org/play?useJavaScript=true#code/GYVwdgxgLglg9mABAcwKZQIICcsEMCeAMqmMlABYAUuOAlIgN6IBQiiW6IWSNWAdABsSZcswC+zCAgDOURAFtcADwAq5GKUQBeRAEYATM2by4AExBC+qJQAc4WKNO2NWKdNjxFhFADSvFquqk4sxAA).
 
 The `.d.ts` syntax intentionally looks like [ES Modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) syntax.
 ES Modules was ratified by TC39 in 2015 as part of ES2015 (ES6), while it has been available via transpilers for a long time, however if you have a JavaScript codebase using ES Modules:
@@ -94,7 +94,7 @@ declare namespace getArrayLength {
 export = getArrayLength;
 ```
 
-See [Module: Functions](/docs/handbook/declaration-files/templates/module-function-d-ts.html) for details of how that works, and the [Modules reference](/docs/handbook/modules.html) page.
+See [Module: Functions](/declaration-files/templates/module-function) for details of how that works, and the [Modules reference](/handbook/modules) page.
 
 ## Handling Many Consuming Import
 
@@ -157,7 +157,7 @@ export type ArrayMetadata = {
 export function getArrayMetadata(arr: any[]): ArrayMetadata;
 ```
 
-This example is a good case for [using generics](/docs/handbook/generics.html#generic-types) to provide richer type information:
+This example is a good case for [using generics](/handbook/type-manipulation/generics#generic-types) to provide richer type information:
 
 ```ts
 export type ArrayMetadata<ArrType> = {
@@ -172,7 +172,7 @@ export function getArrayMetadata<ArrType>(
 
 Now the type of the array propagates into the `ArrayMetadata` type.
 
-The types which are exported can then be re-used by consumers of the modules using either `import` or `import type` in TypeScript code or [JSDoc imports](/docs/handbook/jsdoc-supported-types.html#import-types).
+The types which are exported can then be re-used by consumers of the modules using either `import` or `import type` in TypeScript code or [JSDoc imports](/javascript/jsdoc-reference#import-types).
 
 ### Namespaces in Module Code
 
@@ -202,7 +202,7 @@ declare namespace API {
 }
 ```
 
-To understand how namespaces work in `.d.ts` files read the [`.d.ts` deep dive](/docs/handbook/declaration-files/deep-dive.html).
+To understand how namespaces work in `.d.ts` files read the [`.d.ts` deep dive](/declaration-files/deep-dive).
 
 ### Optional Global Usage
 

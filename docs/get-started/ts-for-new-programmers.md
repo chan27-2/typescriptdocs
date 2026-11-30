@@ -170,6 +170,6 @@ This was a brief overview of the syntax and tools used in everyday TypeScript. F
   - [Microsoft's JavaScript Resources](https://developer.microsoft.com/javascript/) or
   - [JavaScript guide at the Mozilla Web Docs](https://developer.mozilla.org/docs/Web/JavaScript/Guide)
 
-- Continue to [TypeScript for JavaScript Programmers](/docs/handbook/typescript-in-5-minutes.html)
-- Read the full Handbook [from start to finish](/docs/handbook/intro.html)
-- Explore the [Playground examples](/play#show-examples)
+- Continue to [TypeScript for JavaScript Programmers](/get-started/ts-for-js-programmers)
+- Read the full Handbook [from start to finish](/handbook/the-handbook)
+- Explore the [Playground examples](https://www.typescriptlang.org/play#show-examples)

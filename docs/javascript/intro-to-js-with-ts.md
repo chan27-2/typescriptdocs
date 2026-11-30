@@ -8,10 +8,10 @@ translatable: true
 The type system in TypeScript has different levels of strictness when working with a codebase:
 
 - A type-system based only on inference with JavaScript code
-- Incremental typing in JavaScript [via JSDoc](/docs/handbook/jsdoc-supported-types.html)
+- Incremental typing in JavaScript [via JSDoc](/javascript/jsdoc-reference)
 - Using `// @ts-check` in a JavaScript file
 - TypeScript code
-- TypeScript with [`strict`](/tsconfig#strict) enabled
+- TypeScript with [`strict`](https://www.typescriptlang.org/tsconfig/#strict) enabled
 
 Each step represents a move towards a safer type-system, but not every project needs that level of verification.
 
@@ -34,7 +34,7 @@ x = 0; // OK
 x = false; // OK?!
 ```
 
-You can find the full list of supported JSDoc patterns [in JSDoc Supported Types](/docs/handbook/jsdoc-supported-types.html).
+You can find the full list of supported JSDoc patterns [in JSDoc Supported Types](/javascript/jsdoc-reference).
 
 ## `@ts-check`
 
@@ -51,7 +51,7 @@ x = 0; // OK
 x = false; // Not OK
 ```
 
-If you have a lot of JavaScript files you want to add errors to then you can switch to using a [`jsconfig.json`](/docs/handbook/tsconfig-json.html).
+If you have a lot of JavaScript files you want to add errors to then you can switch to using a [`jsconfig.json`](/project-config/tsconfig-json).
 You can skip checking some files by adding a `// @ts-nocheck` comment to files.
 
 TypeScript may offer you errors which you disagree with, in those cases you can ignore errors on specific lines by adding `// @ts-ignore` or `// @ts-expect-error` on the preceding line.
@@ -66,4 +66,4 @@ x = 0; // OK
 x = false; // Not OK
 ```
 
-To learn more about how JavaScript is interpreted by TypeScript read [How TS Type Checks JS](/docs/handbook/type-checking-javascript-files.html)
+To learn more about how JavaScript is interpreted by TypeScript read [How TS Type Checks JS](/javascript/type-checking-javascript-files)

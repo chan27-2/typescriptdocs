@@ -76,8 +76,7 @@ jobs:
             **Detected latest TypeScript release:** `${{ steps.detect.outputs.latest }}`
 
             ### What changed
-            - Scaffolded `docs/release-notes/TypeScript ${{ steps.detect.outputs.major_minor }}.md` (if missing)
-            - Bumped the homepage "Latest Release" banner
+            - Scaffolded (or promoted from beta/RC) the `docs/release-notes/typescript-*.md` page for ${{ steps.detect.outputs.major_minor }}
             - Bumped the `typescript` devDependency${{ steps.detect.outputs.toolchain_skipped == 'true' && ' — **skipped**, see below' || ' (and refreshed `pnpm-lock.yaml`)' }}
 
             ${{ steps.detect.outputs.toolchain_skipped == 'true' && '> [!WARNING]' || '' }}
@@ -85,7 +84,6 @@ jobs:
 
             ### Reviewer checklist
             - [ ] Flesh out the auto-scaffolded release-notes page (the watcher only inserts a placeholder linking to the official notes — humans should fill in the details).
-            - [ ] Double-check the homepage banner copy.
             - [ ] Verify `pnpm install` resolves cleanly and `pnpm docs:build` still passes.
           labels: |
             automation

@@ -21,7 +21,7 @@ const conforms: OnlyBoolsAndHorses = {
 };
 ```
 
-A mapped type is a generic type which uses a union of `PropertyKey`s (frequently created [via a `keyof`](/docs/handbook/2/indexed-access-types.html)) to iterate through keys to create a type:
+A mapped type is a generic type which uses a union of `PropertyKey`s (frequently created [via a `keyof`](/handbook/type-manipulation/indexed-access-types)) to iterate through keys to create a type:
 
 ```ts twoslash
 type OptionsFlags<Type> = {
@@ -92,7 +92,7 @@ type MappedTypeWithNewProperties<Type> = {
 };
 ```
 
-You can leverage features like [template literal types](/docs/handbook/2/template-literal-types.html) to create new property names from prior ones:
+You can leverage features like [template literal types](/handbook/type-manipulation/template-literal-types) to create new property names from prior ones:
 
 ```ts twoslash
 type Getters<Type> = {
@@ -144,7 +144,7 @@ type Config = EventConfig<SquareEvent | CircleEvent>;
 
 ### Further Exploration
 
-Mapped types work well with other features in this type manipulation section, for example here is [a mapped type using a conditional type](/docs/handbook/2/conditional-types.html) which returns either a `true` or `false` depending on whether an object has the property `pii` set to the literal `true`:
+Mapped types work well with other features in this type manipulation section, for example here is [a mapped type using a conditional type](/handbook/type-manipulation/conditional-types) which returns either a `true` or `false` depending on whether an object has the property `pii` set to the literal `true`:
 
 ```ts twoslash
 type ExtractPII<Type> = {

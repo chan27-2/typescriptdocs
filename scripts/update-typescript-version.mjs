@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks npm for the latest stable TypeScript release and, if newer than
-// anything in docs/release-notes/, scaffolds a release-notes file, bumps
-// the homepage's "Latest Release" banner, and bumps the typescript
+// anything in docs/release-notes/, scaffolds a release-notes file (or promotes
+// an existing beta/RC page to stable), and bumps the typescript
 // devDependency in package.json (same-major bumps only — see
 // bumpPackageJson). Designed to run on a cron from CI — see
 // .github/workflows/update-typescript.yaml. The resulting branch should be
@@ -20,10 +20,11 @@ import { fileURLToPath } from "node:url";
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RELEASE_NOTES_DIR = join(REPO_ROOT, "docs", "release-notes");
-const INDEX_MD = join(REPO_ROOT, "docs", "index.md");
 const PACKAGE_JSON = join(REPO_ROOT, "package.json");
 
-const VERSION_FILE_RE = /^TypeScript (\d+)\.(\d+)\.md$/;
+const VERSION_FILE_RE = /^typescript-(\d+)-(\d+)\.md$/;
+const today = () => new Date().toISOString().slice(0, 10);
+const releaseFile = (major, minor) => join(RELEASE_NOTES_DIR, `typescript-${major}-${minor}.md`);
 
 function parseSemver(v) {
   // strips suffixes like -rc, -beta, -dev
@@ -76,6 +77,8 @@ function buildScaffoldedReleaseNotes(major, minor) {
   const blogUrl = `https://devblogs.microsoft.com/typescript/announcing-typescript-${major}-${minor}/`;
 
   return `---
+version: "${version}"
+released: ${today()}
 title: TypeScript ${version}
 
 oneline: TypeScript ${version} Release Notes
@@ -93,28 +96,18 @@ oneline: TypeScript ${version} Release Notes
 `;
 }
 
-function bumpHomepageBanner(major, minor) {
-  const version = `${major}.${minor}`;
-  const src = readFileSync(INDEX_MD, "utf8");
-
-  // Targeted replacement: rewrite only the version reference + the link inside
-  // the existing latest-release block, instead of trying to rewrite the entire
-  // block (which is fragile because the block has 3 nested </div>s and any
-  // copy editing of the surrounding markup would break a block-level regex).
-  const versionRe = /(<p>TypeScript <strong>)\d+\.\d+(<\/strong>[^<]*<\/p>)/;
-  const linkRe = /(<a href="\/release-notes\/TypeScript%20)\d+\.\d+(" class="cta-button">[^<]*<\/a>)/;
-
-  if (!versionRe.test(src) || !linkRe.test(src)) {
-    console.warn("[update-ts] could not find latest-release markers in index.md");
-    return false;
-  }
-
+// A page written during the beta/RC carries `status: beta` (or `rc`). Once the
+// stable version ships, drop the status and move the date to the stable
+// release (approximated by today: the watcher runs weekly).
+function promoteToStable(major, minor) {
+  const file = releaseFile(major, minor);
+  const src = readFileSync(file, "utf8");
+  if (!/^status: (beta|rc)$/m.test(src)) return false;
   const next = src
-    .replace(versionRe, `$1${version}$2`)
-    .replace(linkRe, `$1${version}$2`);
-
-  if (next === src) return false;
-  writeFileSync(INDEX_MD, next);
+    .replace(/^status: (beta|rc)\n/m, "")
+    .replace(/^released: .*$/m, `released: ${today()}`)
+    .replace(/^title: (TypeScript \d+\.\d+) (Beta|RC)$/m, "title: $1");
+  writeFileSync(file, next);
   return true;
 }
 
@@ -171,13 +164,10 @@ async function main() {
   const changes = [];
 
   if (!hasMajorMinor) {
-    const file = join(RELEASE_NOTES_DIR, `TypeScript ${latest.major}.${latest.minor}.md`);
-    writeFileSync(file, buildScaffoldedReleaseNotes(latest.major, latest.minor));
+    writeFileSync(releaseFile(latest.major, latest.minor), buildScaffoldedReleaseNotes(latest.major, latest.minor));
     changes.push(`scaffold release notes for ${latest.major}.${latest.minor}`);
-  }
-
-  if (bumpHomepageBanner(latest.major, latest.minor)) {
-    changes.push(`bump homepage banner to ${latest.major}.${latest.minor}`);
+  } else if (promoteToStable(latest.major, latest.minor)) {
+    changes.push(`mark ${latest.major}.${latest.minor} release notes as stable`);
   }
 
   const pkgResult = bumpPackageJson(latest.raw, latest.major);

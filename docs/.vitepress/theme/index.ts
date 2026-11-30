@@ -1,22 +1,23 @@
-// https://vitepress.dev/guide/custom-theme
-import { h } from "vue";
-import type { EnhanceAppContext } from "vitepress";
-import TwoslashFloatingVue from "@shikijs/vitepress-twoslash/client";
 import type { Theme } from "vitepress";
-import DefaultTheme from "vitepress/theme";
-import "./style.css";
-import "./custom.css";
+import DefaultTheme from "vitepress/theme-without-fonts";
+import TwoslashFloatingVue from "@shikijs/vitepress-twoslash/client";
 
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/schibsted-grotesk";
 import "@shikijs/vitepress-twoslash/style.css";
+import "./style.css";
+
+import HomePage from "./components/HomePage.vue";
+import ReleaseTimeline from "./components/ReleaseTimeline.vue";
+import ReleaseMeta from "./components/ReleaseMeta.vue";
 
 export default {
   extends: DefaultTheme,
-  Layout: () => {
-    return h(DefaultTheme.Layout, null, {
-      // https://vitepress.dev/guide/extending-default-theme#layout-slots
-    });
-  },
-  enhanceApp({ app, router }: EnhanceAppContext) {
+  enhanceApp({ app }) {
     app.use(TwoslashFloatingVue);
+    app.component("HomePage", HomePage);
+    app.component("ReleaseTimeline", ReleaseTimeline);
+    app.component("ReleaseMeta", ReleaseMeta);
   },
 } satisfies Theme;

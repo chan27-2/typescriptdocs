@@ -9,7 +9,7 @@ translatable: true
 
 When making a modern JavaScript project, you might ask yourself what is the right way to convert files from TypeScript to JavaScript?
 
-A lot of the time the answer is _"it depends"_, or _"someone may have decided for you"_ depending on the project. If you are building your project with an existing framework like [tsdx](https://tsdx.io), [Angular](https://angular.io/), [NestJS](https://nestjs.com/) or any framework mentioned in the [Getting Started](/docs) then this decision is handled for you.
+A lot of the time the answer is _"it depends"_, or _"someone may have decided for you"_ depending on the project. If you are building your project with an existing framework like [tsdx](https://tsdx.io), [Angular](https://angular.io/), [NestJS](https://nestjs.com/) or any framework mentioned in the [Getting Started](/) then this decision is handled for you.
 
 However, a useful heuristic could be:
 
@@ -30,7 +30,7 @@ The downside to using babel is that you don't get type checking during the trans
 
 In addition to that, Babel cannot create `.d.ts` files for your TypeScript which can make it harder to work with your project if it is a library.
 
-To fix these issues, you would probably want to set up a command to type check your project using TSC. This likely means duplicating some of your babel config into a corresponding [`tsconfig.json`](/tsconfig) and ensuring these flags are enabled:
+To fix these issues, you would probably want to set up a command to type check your project using TSC. This likely means duplicating some of your babel config into a corresponding [`tsconfig.json`](https://www.typescriptlang.org/tsconfig) and ensuring these flags are enabled:
 
 ```json tsconfig
 "compilerOptions": {
@@ -44,5 +44,5 @@ To fix these issues, you would probably want to set up a command to type check y
 
 For more information on these flags:
 
-- [`isolatedModules`](/tsconfig#isolatedModules)
-- [`declaration`](/tsconfig#declaration), [`emitDeclarationOnly`](/tsconfig#emitDeclarationOnly)
+- [`isolatedModules`](https://www.typescriptlang.org/tsconfig/#isolatedModules)
+- [`declaration`](https://www.typescriptlang.org/tsconfig/#declaration), [`emitDeclarationOnly`](https://www.typescriptlang.org/tsconfig/#emitDeclarationOnly)

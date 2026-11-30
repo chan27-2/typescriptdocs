@@ -1,14 +1,11 @@
-# TypeScript Release Notes
+---
+title: Release Notes
+description: Every TypeScript release from 1.1 to today, with dates and headline features. Search to find when a feature landed.
+outline: false
+---
 
-This section contains the release notes for all versions of TypeScript, organized chronologically from newest to oldest.
+# Release Notes
 
-These notes provide detailed information about:
+<p class="lead">Every TypeScript release, newest first. Search the headings to find when a feature landed, or open a release for the full notes.</p>
 
-- New language features
-- Breaking changes
-- Performance improvements
-- API updates
-- Bug fixes
-- Developer tooling enhancements
-
-Click on any version in the sidebar to see the detailed changes for that release.
+<ReleaseTimeline />

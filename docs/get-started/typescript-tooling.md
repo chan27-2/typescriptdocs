@@ -14,7 +14,7 @@ There are two main ways to add TypeScript to your project:
 - By installing TypeScript's Visual Studio plugins
 
 Visual Studio 2017 and Visual Studio 2015 Update 3 include TypeScript language support by default but does not include the TypeScript compiler, `tsc`.
-If you didn't install TypeScript with Visual Studio, you can still [download it](/download).
+If you didn't install TypeScript with Visual Studio, you can still [download it](https://www.typescriptlang.org/download).
 
 For npm users:
 
