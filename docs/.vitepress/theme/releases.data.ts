@@ -1,5 +1,5 @@
 import path from "node:path";
-import { listReleases, type Release } from "../releases";
+import { listReleases, type Release } from "../releases.ts";
 
 declare const data: Release[];
 export { data, type Release };

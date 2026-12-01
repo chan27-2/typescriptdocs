@@ -6,7 +6,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import lzString from "lz-string";
 import { ModuleKind, ModuleResolutionKind, ScriptTarget } from "typescript";
-import { listReleases } from "./releases";
+import { listReleases } from "./releases.ts";
 
 type SidebarItem = DefaultTheme.SidebarItem;
 
