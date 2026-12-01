@@ -1,0 +1,30 @@
+diff --git a/dist/node/chunk-BjrVv9r8.js b/dist/node/chunk-BjrVv9r8.js
+index cb31fd6fd6e2237e59979f673402d3dab77c7d03..766f0a04721bd367d9292135854344a3fef86779 100644
+--- a/dist/node/chunk-BjrVv9r8.js
++++ b/dist/node/chunk-BjrVv9r8.js
+@@ -22212,7 +22212,7 @@ function iconsPlugin(siteConfig) {
+ //#endregion
+ //#region src/node/plugins/localSearchPlugin.ts
+ const debug = createDebug("vitepress:local-search"), LOCAL_SEARCH_INDEX_ID = "@localSearchIndex", LOCAL_SEARCH_INDEX_REQUEST_PATH = "/@localSearchIndex", headingRegex = /<h(\d*).*?>(.*?<a.*? href="#.*?".*?>.*?<\/a>)<\/h\1>/gi, headingContentRegex = /(.*)<a.*? href="#(.*?)".*?>.*?<\/a>/i;
+-async function localSearchPlugin(siteConfig) {
++async function localSearchPlugin(siteConfig, ssr = !1) {
+ 	if (siteConfig.site.themeConfig?.search?.provider !== "local") return {
+ 		name: "vitepress:local-search",
+ 		resolveId: {
+@@ -22331,6 +22331,7 @@ async function localSearchPlugin(siteConfig) {
+ 			filter: { id: prefixRegex(LOCAL_SEARCH_INDEX_REQUEST_PATH) },
+ 			async handler(id) {
+ 				if (id === LOCAL_SEARCH_INDEX_REQUEST_PATH) {
++					if (ssr) return "export default {}";
+ 					await pending, process.env.NODE_ENV === "production" && await scanForBuild();
+ 					let records = [];
+ 					for (let [locale] of indexByLocales) records.push(`${JSON.stringify(locale)}: () => import('${LOCAL_SEARCH_INDEX_ID}${locale}${server ? `?v=${indexVersion}` : ""}')`);
+@@ -22644,7 +22645,7 @@ async function createVitePressPlugin(siteConfig, ssr = !1, pageToHashMap, client
+ 		...userViteConfig?.plugins || [],
+ 		...siteConfig.assetsBase ? [assetsBasePlugin(siteConfig)] : [],
+ 		iconsPlugin(siteConfig),
+-		await localSearchPlugin(siteConfig),
++		await localSearchPlugin(siteConfig, ssr),
+ 		staticDataPlugin,
+ 		await dynamicRoutesPlugin(siteConfig)
+ 	];

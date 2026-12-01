@@ -1,0 +1,2 @@
+patchedDependencies:
+  vitepress@2.0.0-alpha.21: patches/vitepress@2.0.0-alpha.21.patch
