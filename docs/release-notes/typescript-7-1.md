@@ -1,8 +1,7 @@
 ---
 version: "7.1"
-released: 2026-10-20
-status: beta
-title: TypeScript 7.1 Beta
+released: 2026-12-21
+title: TypeScript 7.1
 oneline: TypeScript 7.1 Beta Release Notes
 ---
 
